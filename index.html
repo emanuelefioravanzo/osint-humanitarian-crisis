@@ -1,221 +1,136 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitoraggio Crisi Umanitarie Globali</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #121212; color: #fff; overflow: hidden; }
-        
-        /* Barra superiore e filtri */
-        #header { 
-            height: 56px; padding: 0 16px; background: #1a1a1a; border-bottom: 1px solid #333; 
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        }
-        #header h1 { margin: 0; font-size: 1.05rem; white-space: nowrap; }
-        .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        select, button { 
-            background: #2a2a2a; color: #fff; border: 1px solid #444; 
-            padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; cursor: pointer;
-        }
-        select:hover, button:hover { border-color: #666; background: #333; }
-        
-        /* Layout principale: Sidebar + Mappa */
-        #main { display: flex; height: calc(100vh - 56px); width: 100%; position: relative; }
-        #sidebar { 
-            width: 340px; background: #181818; border-right: 1px solid #333; 
-            overflow-y: auto; padding: 12px; transition: margin-left 0.3s ease; z-index: 1000;
-        }
-        #sidebar.hidden { margin-left: -340px; }
-        #map { flex: 1; height: 100%; }
-
-        /* Schede nella barra laterale */
-        .crisis-card { 
-            background: #222; border: 1px solid #333; border-radius: 8px; 
-            padding: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s;
-        }
-        .crisis-card:hover { border-color: #666; background: #282828; }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: bold; color: #000; }
-        .card-country { font-size: 0.8rem; color: #aaa; font-weight: 600; }
-        .card-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; color: #fff; }
-        .card-desc { font-size: 0.82rem; color: #ccc; line-height: 1.4; }
-        .card-time { font-size: 0.72rem; color: #888; margin-top: 8px; }
-
-        /* Popup sulla mappa */
-        .popup-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; color: #111; }
-        .popup-meta { font-size: 0.8rem; color: #555; margin-bottom: 8px; }
-        .update-box { border-left: 3px solid #d9534f; padding-left: 8px; margin-bottom: 8px; font-size: 0.85rem; color: #222; }
-        .update-time { font-size: 0.75rem; color: #777; font-weight: bold; }
-
-        @media (max-width: 768px) {
-            #sidebar { position: absolute; height: 100%; width: 290px; }
-            #sidebar.hidden { margin-left: -290px; }
-            #header h1 { font-size: 0.9rem; }
-        }
-    </style>
-    <script>
-        const base = atob("aHR0cHM6Ly91bnBrZy5jb20vbGVhZmxldEAxLjkuNC9kaXN0");
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = base + "/leaflet.css";
-        document.head.appendChild(link);
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT Monitor Crisi Globali</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #121212; color: #fff; overflow: hidden; }
+#header { height: 56px; padding: 0 16px; background: #1a1a1a; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#header h1 { margin: 0; font-size: 1rem; white-space: nowrap; }
+.controls { display: flex; gap: 8px; align-items: center; }
+select, button { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+select:hover, button:hover { background: #333; border-color: #666; }
+#main { display: flex; height: calc(100vh - 56px); width: 100%; position: relative; }
+#sidebar { width: 340px; background: #181818; border-right: 1px solid #333; overflow-y: auto; padding: 12px; transition: margin-left 0.3s; z-index: 1000; }
+#sidebar.hidden { margin-left: -340px; }
+#map { flex: 1; height: 100%; }
+.crisis-card { background: #222; border: 1px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+.crisis-card:hover { border-color: #666; background: #282828; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.badge { padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: bold; color: #000; }
+.card-country { font-size: 0.8rem; color: #aaa; font-weight: 600; }
+.card-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; color: #fff; }
+.card-desc { font-size: 0.82rem; color: #ccc; line-height: 1.4; }
+.card-time { font-size: 0.72rem; color: #888; margin-top: 8px; }
+.popup-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; color: #111; }
+.popup-meta { font-size: 0.8rem; color: #555; margin-bottom: 8px; }
+.update-box { border-left: 3px solid #d9534f; padding-left: 8px; margin-bottom: 8px; font-size: 0.85rem; color: #222; }
+.update-time { font-size: 0.75rem; color: #777; font-weight: bold; }
+@media (max-width: 768px) {
+  #sidebar { position: absolute; height: 100%; width: 290px; }
+  #sidebar.hidden { margin-left: -290px; }
+}
+</style>
+<script>
+const base = atob("aHR0cHM6Ly91bnBrZy5jb20vbGVhZmxldEAxLjkuNC9kaXN0");
+const link = document.createElement("link");
+link.rel = "stylesheet";
+link.href = base + "/leaflet.css";
+document.head.appendChild(link);
+</script>
 </head>
 <body>
-    <div id="header">
-        <div style="display:flex; align-items:center; gap:10px;">
-            <button id="toggleSidebar" title="Mostra/Nascondi elenco">☰ Elenco</button>
-            <h1>🌍 OSINT Crisi Globali</h1>
-        </div>
-        <div class="controls">
-            <select id="filterCountry">
-                <option value="ALL">Tutti i Paesi</option>
-            </select>
-            <select id="filterSeverity">
-                <option value="0">Tutte le Gravità</option>
-                <option value="5">🔴 Critica (5/5)</option>
-                <option value="4">🔴 Alta (4+/5)</option>
-                <option value="3">🟠 Media (3+/5)</option>
-            </select>
-            <span id="status" style="font-size: 0.82rem; color: #aaa; margin-left:4px;">...</span>
-        </div>
-    </div>
+<div id="header">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button id="toggleSidebar">☰ Elenco</button>
+    <h1>🌍 OSINT Crisi Globali</h1>
+  </div>
+  <div class="controls">
+    <select id="filterCountry"><option value="ALL">Tutti i Paesi</option></select>
+    <select id="filterSeverity">
+      <option value="0">Tutte le Gravità</option>
+      <option value="5">🔴 Critica (5/5)</option>
+      <option value="4">🔴 Alta (4+/5)</option>
+      <option value="3">🟠 Media (3+/5)</option>
+    </select>
+    <span id="status" style="font-size: 0.82rem; color: #aaa;">...</span>
+  </div>
+</div>
+<div id="main">
+  <div id="sidebar"></div>
+  <div id="map"></div>
+</div>
+<script>
+const script = document.createElement("script");
+script.src = base + "/leaflet.js";
+script.onload = initMap;
+document.body.appendChild(script);
 
-    <div id="main">
-        <div id="sidebar"></div>
-        <div id="map"></div>
-    </div>
+let allEvents = [], map, markersLayer;
 
-    <script>
-        const script = document.createElement("script");
-        script.src = base + "/leaflet.js";
-        script.onload = initMap;
-        document.body.appendChild(script);
+function getColor(s) { return s >= 4 ? '#ff3b30' : (s === 3 ? '#ff9500' : '#ffcc00'); }
 
-        let allEvents = [];
-        let map;
-        let markersLayer;
+function initMap() {
+  map = L.map('map').setView([20, 10], 2);
+  markersLayer = L.layerGroup().addTo(map);
+  L.tileLayer(atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9Xb3JsZF9JbWFnZXJ5L01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9"), { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
+  L.tileLayer(atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9SZWZlcmVuY2UvV29ybGRfQm91bmRhcmllc19hbmRfUGxhY2VzL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9"), { maxZoom: 18 }).addTo(map);
 
-        function getColor(severity) {
-            if (severity >= 4) return '#ff3b30';
-            if (severity === 3) return '#ff9500';
-            return '#ffcc00';
-        }
+  document.getElementById('toggleSidebar').onclick = () => {
+    document.getElementById('sidebar').classList.toggle('hidden');
+    setTimeout(() => map.invalidateSize(), 310);
+  };
+  document.getElementById('filterCountry').onchange = renderData;
+  document.getElementById('filterSeverity').onchange = renderData;
 
-        function initMap() {
-            map = L.map('map').setView([20, 10], 2);
-            markersLayer = L.layerGroup().addTo(map);
+  fetch('crisi.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      allEvents = d.events || [];
+      const sel = document.getElementById('filterCountry');
+      [...new Set(allEvents.map(e => e.country).filter(Boolean))].sort().forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.innerText = c; sel.appendChild(opt);
+      });
+      renderData();
+    })
+    .catch(() => { document.getElementById('status').innerText = "Errore dati"; });
+}
 
-            const satUrl = atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9Xb3JsZF9JbWFnZXJ5L01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9");
-            L.tileLayer(satUrl, {
-                attribution: 'Tiles &copy; Esri',
-                maxZoom: 18
-            }).addTo(map);
+function renderData() {
+  const cVal = document.getElementById('filterCountry').value;
+  const sVal = parseInt(document.getElementById('filterSeverity').value, 10);
+  const filtered = allEvents.filter(e => (cVal === 'ALL' || e.country === cVal) && e.severity >= sVal);
 
-            const labelsUrl = atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9SZWZlcmVuY2UvV29ybGRfQm91bmRhcmllc19hbmRfUGxhY2VzL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9");
-            L.tileLayer(labelsUrl, { maxZoom: 18 }).addTo(map);
+  document.getElementById('status').innerText = `Mostrate: ${filtered.length}/${allEvents.length}`;
+  markersLayer.clearLayers();
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = filtered.length ? '' : '<p style="color:#888;">Nessuna crisi trovata.</p>';
 
-            document.getElementById('toggleSidebar').addEventListener('click', () => {
-                document.getElementById('sidebar').classList.toggle('hidden');
-                setTimeout(() => map.invalidateSize(), 310);
-            });
+  filtered.forEach(ev => {
+    if (!ev.lat || !ev.lon) return;
+    const color = getColor(ev.severity);
+    const last = ev.updates && ev.updates[0];
+    const marker = L.circleMarker([ev.lat, ev.lon], { radius: 7 + ev.severity * 2, fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.9 }).addTo(markersLayer);
 
-            document.getElementById('filterCountry').addEventListener('change', renderData);
-            document.getElementById('filterSeverity').addEventListener('change', renderData);
+    const upHtml = (ev.updates || []).map(u => `<div class="update-box"><div class="update-time">${u.time} - ${u.source}</div><div>${u.text}</div>${u.url ? `<a href="${u.url}" target="_blank" style="font-size:0.75rem;">Fonte ↗</a>` : ''}</div>`).join('');
+    marker.bindPopup(`<div style="max-height:250px;overflow-y:auto;min-width:240px;"><div class="popup-title">${ev.title}</div><div class="popup-meta">📍 ${ev.country} | Gravità: ${ev.severity}/5</div>${upHtml}</div>`);
 
-            fetch('crisi.json?t=' + Date.now())
-                .then(res => res.json())
-                .then(data => {
-                    allEvents = data.events || [];
-                    populateCountryFilter(allEvents);
-                    renderData();
-                })
-                .catch(() => {
-                    document.getElementById('status').innerText = "Errore dati";
-                });
-        }
-
-        function populateCountryFilter(events) {
-            const select = document.getElementById('filterCountry');
-            const countries = [...new Set(events.map(e => e.country).filter(Boolean))].sort();
-            countries.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c;
-                opt.innerText = c;
-                select.appendChild(opt);
-            });
-        }
-
-        function renderData() {
-            const selectedCountry = document.getElementById('filterCountry').value;
-            const minSeverity = parseInt(document.getElementById('filterSeverity').value, 10);
-
-            const filtered = allEvents.filter(ev => {
-                const matchCountry = (selectedCountry === 'ALL' || ev.country === selectedCountry);
-                const matchSeverity = (ev.severity >= minSeverity);
-                return matchCountry && matchSeverity;
-            });
-
-            document.getElementById('status').innerText = `Mostrate: ${filtered.length}/${allEvents.length}`;
-            markersLayer.clearLayers();
-            const sidebar = document.getElementById('sidebar');
-            sidebar.innerHTML = '';
-
-            if (filtered.length === 0) {
-                sidebar.innerHTML = '<p style="color:#888; font-size:0.9rem;">Nessuna crisi corrisponde ai filtri selezionati.</p>';
-                return;
-            }
-
-            filtered.forEach(ev => {
-                if (!ev.lat || !ev.lon) return;
-                const color = getColor(ev.severity);
-                const latestUpdate = ev.updates && ev.updates.length > 0 ? ev.updates[0] : null;
-
-                const marker = L.circleMarker([ev.lat, ev.lon], {
-                    radius: 7 + (ev.severity * 2),
-                    fillColor: color,
-                    color: "#fff",
-                    weight: 1.5,
-                    opacity: 1,
-                    fillOpacity: 0.9
-                }).addTo(markersLayer);
-
-                let updatesHtml = (ev.updates || []).map(up => `
-                    <div class="update-box">
-                        <div class="update-time">${up.time} - ${up.source}</div>
-                        <div>${up.text}</div>
-                        ${up.url ? `<a href="${up.url}" target="_blank" style="font-size:0.75rem;">Fonte originale ↗</a>` : ''}
-                    </div>
-                `).join('');
-
-                marker.bindPopup(`
-                    <div style="max-height: 250px; overflow-y: auto; min-width: 240px;">
-                        <div class="popup-title">${ev.title}</div>
-                        <div class="popup-meta">📍 ${ev.country} | Gravità: ${ev.severity}/5</div>
-                        ${updatesHtml}
-                    </div>
-                `);
-
-                const card = document.createElement('div');
-                card.className = 'crisis-card';
-                card.innerHTML = `
-                    <div class="card-header">
-                        <span class="card-country">📍 ${ev.country}</span>
-                        <span class="badge" style="background:${color};">Gravità ${ev.severity}/5</span>
-                    </div>
-                    <div class="card-title">${ev.title}</div>
-                    <div class="card-desc">${latestUpdate ? latestUpdate.text : 'Nessun dettaglio disponibile.'}</div>
-                    <div class="card-time">Aggiornato: ${ev.last_updated || ''}</div>
-                `;
-
-                card.addEventListener('click', () => {
-                    map.flyTo([ev.lat, ev.lon], 6, { duration: 1.2 });
-                    marker.openPopup();
-                    if (window.innerWidth <= 768) {
-                        sidebar.classList.add('hidden');
-                    }
-                });
+    const card = document.createElement('div');
+    card.className = 'crisis-card';
+    card.innerHTML = `<div class="card-header"><span class="card-country">📍 ${ev.country}</span><span class="badge" style="background:${color};">Gravità ${ev.severity}/5</span></div><div class="card-title">${ev.title}</div><div class="card-desc">${last ? last.text : ''}</div><div class="card-time">Aggiornato: ${ev.last_updated || ''}</div>`;
+    card.onclick = () => {
+      map.flyTo([ev.lat, ev.lon], 6, { duration: 1.2 });
+      marker.openPopup();
+      if (window.innerWidth <= 768) sb.classList.add('hidden');
+    };
+    sb.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
 
 
