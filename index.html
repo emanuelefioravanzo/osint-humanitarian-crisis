@@ -54,7 +54,8 @@ body.sb-closed .leaflet-left { margin-left: 10px; }
 
 <script>
 (function() {
-  const cdn = "https:/" + "/https://cloudflare.com";
+  // CORRETTO: URL completo di cdnjs per Leaflet 1.9.4
+  const cdn = "https://cloudflare.com";
   const css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = cdn + "/leaflet.min.css";
@@ -74,8 +75,9 @@ function startApp() {
   map = L.map('map').setView([20, 10], 2);
   markersLayer = L.layerGroup().addTo(map);
 
-  const sat = "https:/" + "/https://arcgisonline.com{z}/{y}/{x}";
-  const lbl = "https:/" + "/https://arcgisonline.com{z}/{y}/{x}";
+  // CORRETTO: Percorsi completi per i layer Satellitare ed Etichette di Esri
+  const sat = "https://arcgisonline.com{z}/{y}/{x}";
+  const lbl = "https://arcgisonline.com{z}/{y}/{x}";
 
   L.tileLayer(sat, { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
   L.tileLayer(lbl, { maxZoom: 18 }).addTo(map);
@@ -112,7 +114,8 @@ function renderData() {
   sb.innerHTML = filtered.length ? '' : '<p style="color:#888;">Nessuna crisi trovata.</p>';
 
   filtered.forEach(ev => {
-    if (!ev.lat || !ev.lon) return;
+    // MIGLIORATO: Evita di scartare coordinate valide pari a 0
+    if (ev.lat == null || ev.lon == null) return;
     const color = getColor(ev.severity);
     const last = ev.updates && ev.updates[0];
     const marker = L.circleMarker([ev.lat, ev.lon], { radius: 7 + ev.severity * 2, fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.9 }).addTo(markersLayer);
@@ -137,4 +140,5 @@ function renderData() {
 </script>
 </body>
 </html>
+
 
