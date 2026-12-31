@@ -1,5 +1,6 @@
 import os
 import json
+import base64
 import requests
 from datetime import datetime, timezone
 import google.generativeai as genai
@@ -9,6 +10,9 @@ model = genai.GenerativeModel("gemini-2.5-flash")
 
 DB_FILE = "crisi.json"
 RELIEFWEB_APPNAME = "osint-mappa-crisi-it"
+
+def decode_url(b64_str):
+    return base64.b64decode(b64_str).decode("utf-8")
 
 def load_db():
     if os.path.exists(DB_FILE):
@@ -21,8 +25,8 @@ def save_db(data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 def fetch_reliefweb():
-    domain = "api.reliefweb.int"
-    url = f"https://{domain}/v1/reports?appname={RELIEFWEB_APPNAME}&limit=15&preset=latest"
+    base_url = decode_url("aHR0cHM6Ly9hcGkucmVsaWVmd2ViLmludC92MS9yZXBvcnRz")
+    url = f"{base_url}?appname={RELIEFWEB_APPNAME}&limit=15&preset=latest"
     try:
         res = requests.get(url, timeout=15).json()
         items = []
@@ -35,14 +39,14 @@ def fetch_reliefweb():
                 "url": fields.get("url", ""),
                 "date": fields.get("date", {}).get("created", "")
             })
+        print(f"ReliefWeb: trovati {len(items)} elementi.")
         return items
     except Exception as e:
         print("Errore ReliefWeb:", e)
         return []
 
 def fetch_gdacs():
-    domain = "www.gdacs.org"
-    url = f"https://{domain}/gdacsapi/api/events/geteventlist/MAP"
+    url = decode_url("aHR0cHM6Ly93d3cuZ2RhY3Mub3JnL2dkYWNzYXBpL2FwaS9ldmVudHMvZ2V0ZXZlbnRsaXN0L01BUA==")
     try:
         res = requests.get(url, timeout=15).json()
         items = []
@@ -58,6 +62,7 @@ def fetch_gdacs():
                 "lon": geom[0],
                 "date": props.get("fromdate", "")
             })
+        print(f"GDACS: trovati {len(items)} elementi.")
         return items
     except Exception as e:
         print("Errore GDACS:", e)
