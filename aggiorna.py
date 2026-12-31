@@ -4,10 +4,10 @@ import base64
 import requests
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-import google.generativeai as genai
+from google import genai
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-2.5-flash")
+# Inizializza il nuovo client ufficiale Google GenAI (legge GEMINI_API_KEY in automatico)
+client = genai.Client()
 
 DB_FILE = "crisi.json"
 HEADERS = {
@@ -28,7 +28,6 @@ def save_db(data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 def fetch_reliefweb_rss():
-    # Feed RSS ufficiale degli ultimi aggiornamenti umanitari ONU (sempre attivo senza chiavi)
     url = decode_url("aHR0cHM6Ly9yZWxpZWZ3ZWIuaW50L3VwZGF0ZXMvcnNzLnhtbA==")
     try:
         res = requests.get(url, headers=HEADERS, timeout=15)
@@ -54,7 +53,6 @@ def fetch_reliefweb_rss():
         return []
 
 def fetch_gdacs():
-    # Endpoint ufficiale GDACS SEARCH (GeoJSON)
     url = decode_url("aHR0cHM6Ly93d3cuZ2RhY3Mub3JnL2dkYWNzYXBpL2FwaS9ldmVudHMvZ2V0ZXZlbnRsaXN0L1NFQVJDSA==")
     try:
         res = requests.get(url, headers=HEADERS, timeout=15)
@@ -93,7 +91,7 @@ def main():
 
     active_events_summary = [
         {"event_id": e["event_id"], "title": e["title"], "country": e["country"]}
-        for e in db["events"][:30]
+        for e in db["events"][:50]
     ]
 
     prompt = f"""
@@ -127,7 +125,10 @@ def main():
     """
 
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt
+        )
         clean_json = response.text.strip().removeprefix("```json").removesuffix("```").strip()
         results = json.loads(clean_json)
         
