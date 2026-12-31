@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OSINT Monitor Crisi Globali</title>
+
+<!-- Caricamento diretto e completo di Leaflet CSS -->
+<link rel="stylesheet" href="https://cloudflare.com" />
+
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; background: #121212; color: #fff; overflow: hidden; }
@@ -52,21 +56,10 @@ body.sb-closed .leaflet-left { margin-left: 10px; }
 <div id="sidebar"></div>
 <div id="map"></div>
 
+<!-- Caricamento diretto e completo di Leaflet JS -->
+<script src="https://cloudflare.com"></script>
+
 <script>
-(function() {
-  // CORRETTO: URL completo di cdnjs per Leaflet 1.9.4
-  const cdn = "https://cloudflare.com";
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = cdn + "/leaflet.min.css";
-  document.head.appendChild(css);
-
-  const js = document.createElement("script");
-  js.src = cdn + "/leaflet.min.js";
-  js.onload = startApp;
-  document.body.appendChild(js);
-})();
-
 let allEvents = [], map, markersLayer;
 
 function getColor(s) { return s >= 4 ? '#ff3b30' : (s === 3 ? '#ff9500' : '#ffcc00'); }
@@ -75,7 +68,7 @@ function startApp() {
   map = L.map('map').setView([20, 10], 2);
   markersLayer = L.layerGroup().addTo(map);
 
-  // CORRETTO: Percorsi completi per i layer Satellitare ed Etichette di Esri
+  // URL completi per mappa satellitare ed etichette Esri
   const sat = "https://arcgisonline.com{z}/{y}/{x}";
   const lbl = "https://arcgisonline.com{z}/{y}/{x}";
 
@@ -89,8 +82,11 @@ function startApp() {
   document.getElementById('filterCountry').onchange = renderData;
   document.getElementById('filterSeverity').onchange = renderData;
 
-  fetch('crisi.json?t=' + Date.now())
-    .then(r => r.json())
+  fetch('./crisi.json?t=' + Date.now())
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(d => {
       allEvents = d.events || [];
       const sel = document.getElementById('filterCountry');
@@ -100,7 +96,10 @@ function startApp() {
       });
       renderData();
     })
-    .catch(() => { document.getElementById('status').innerText = "Errore dati"; });
+    .catch(err => { 
+      console.error("Dettaglio errore:", err);
+      document.getElementById('status').innerText = "Errore dati (" + err.message + ")"; 
+    });
 }
 
 function renderData() {
@@ -114,7 +113,6 @@ function renderData() {
   sb.innerHTML = filtered.length ? '' : '<p style="color:#888;">Nessuna crisi trovata.</p>';
 
   filtered.forEach(ev => {
-    // MIGLIORATO: Evita di scartare coordinate valide pari a 0
     if (ev.lat == null || ev.lon == null) return;
     const color = getColor(ev.severity);
     const last = ev.updates && ev.updates[0];
@@ -137,8 +135,9 @@ function renderData() {
     sb.appendChild(card);
   });
 }
+
+// Avvia l'app al caricamento della pagina
+window.addEventListener('DOMContentLoaded', startApp);
 </script>
 </body>
 </html>
-
-
