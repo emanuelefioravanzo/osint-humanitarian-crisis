@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoraggio Crisi Umanitarie Globali</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #121212; color: #fff; }
+        #header { padding: 12px 20px; background: #1e1e1e; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+        #header h1 { margin: 0; font-size: 1.1rem; }
+        #map { height: calc(100vh - 50px); width: 100%; }
+        .popup-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; color: #111; }
+        .popup-meta { font-size: 0.8rem; color: #555; margin-bottom: 8px; }
+        .update-box { border-left: 3px solid #d9534f; padding-left: 8px; margin-bottom: 8px; font-size: 0.85rem; color: #222; }
+        .update-time { font-size: 0.75rem; color: #777; font-weight: bold; }
+    </style>
+    <script>
+        const cdn = "https://unpkg.com";
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://" + cdn + "/leaflet.css";
+        document.head.appendChild(link);
+    </script>
+</head>
+<body>
+    <div id="header">
+        <h1>🌍 OSINT Monitor: Crisi Umanitarie in Tempo Reale</h1>
+        <span id="status" style="font-size: 0.85rem; color: #aaa;">Caricamento dati...</span>
+    </div>
+    <div id="map"></div>
+
+    <script>
+        const script = document.createElement("script");
+        script.src = "https://unpkg.com";
+        script.onload = initMap;
+        document.body.appendChild(script);
+
+        function initMap() {
+            const map = L.map('map').setView([20, 10], 2);
+            const tileHost = "https://cartocdn.com";
+            const tileUrl = "https://{s}." + tileHost + "/dark_all/{z}/{x}/{y}{r}.png";
+            
+            L.tileLayer(tileUrl, {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 18
+            }).addTo(map);
+
+            function getColor(severity) {
+                if (severity >= 4) return '#ff3b30';
+                if (severity === 3) return '#ff9500';
+                return '#ffcc00';
+            }
+
+            fetch('crisi.json?t=' + Date.now())
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('status').innerText = `Crisi monitorate: ${data.events.length}`;
+                    data.events.forEach(ev => {
+                        if (!ev.lat || !ev.lon) return;
+                        const color = getColor(ev.severity);
+                        const marker = L.circleMarker([ev.lat, ev.lon], {
+                            radius: 6 + (ev.severity * 2),
+                            fillColor: color,
+                            color: "#fff",
+                            weight: 1,
+                            opacity: 1,
+                            fillOpacity: 0.85
+                        }).addTo(map);
+
+                        let updatesHtml = ev.updates.map(u => `
+                            <div class="update-box">
+                                <div class="update-time">${u.time} - ${u.source}</div>
+                                <div>${u.text}</div>
+                                ${u.url ? `<a href="${u.url}" target="_blank" style="font-size:0.75rem;">Fonte originale ↗</a>` : ''}
+                            </div>
+                        `).join('');
+
+                        marker.bindPopup(`
+                            <div style="max-height: 250px; overflow-y: auto; min-width: 240px;">
+                                <div class="popup-title">${ev.title}</div>
+                                <div class="popup-meta">📍 ${ev.country} | Gravità: ${ev.severity}/5</div>
+                                ${updatesHtml}
+                            </div>
+                        `);
+                    });
+                });
+        }
+    </script>
+</body>
+</html>
