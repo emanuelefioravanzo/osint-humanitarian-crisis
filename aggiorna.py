@@ -2,6 +2,7 @@ import os
 import json
 import base64
 import requests
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 import google.generativeai as genai
 
@@ -9,7 +10,9 @@ genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 DB_FILE = "crisi.json"
-RELIEFWEB_APPNAME = "osint-mappa-crisi-it"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) OSINTCrisisMonitor/1.0"
+}
 
 def decode_url(b64_str):
     return base64.b64decode(b64_str).decode("utf-8")
@@ -24,33 +27,41 @@ def save_db(data):
     with open(DB_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-def fetch_reliefweb():
-    base_url = decode_url("aHR0cHM6Ly9hcGkucmVsaWVmd2ViLmludC92MS9yZXBvcnRz")
-    url = f"{base_url}?appname={RELIEFWEB_APPNAME}&limit=15&preset=latest"
+def fetch_reliefweb_rss():
+    # Feed RSS ufficiale degli ultimi aggiornamenti umanitari ONU (sempre attivo senza chiavi)
+    url = decode_url("aHR0cHM6Ly9yZWxpZWZ3ZWIuaW50L3VwZGF0ZXMvcnNzLnhtbA==")
     try:
-        res = requests.get(url, timeout=15).json()
+        res = requests.get(url, headers=HEADERS, timeout=15)
+        res.raise_for_status()
+        root = ET.fromstring(res.content)
         items = []
-        for item in res.get("data", []):
-            fields = item.get("fields", {})
+        for item in root.findall(".//item")[:15]:
+            guid = item.findtext("guid") or item.findtext("link") or ""
+            title = item.findtext("title") or ""
+            link = item.findtext("link") or ""
+            pub_date = item.findtext("pubDate") or ""
             items.append({
-                "source_id": f"rw_{item['id']}",
+                "source_id": f"rw_{guid.split('/')[-1]}",
                 "source": "ReliefWeb (ONU)",
-                "title": fields.get("title", ""),
-                "url": fields.get("url", ""),
-                "date": fields.get("date", {}).get("created", "")
+                "title": title,
+                "url": link,
+                "date": pub_date
             })
-        print(f"ReliefWeb: trovati {len(items)} elementi.")
+        print(f"ReliefWeb RSS: trovati {len(items)} elementi.")
         return items
     except Exception as e:
-        print("Errore ReliefWeb:", e)
+        print("Errore ReliefWeb RSS:", e)
         return []
 
 def fetch_gdacs():
-    url = decode_url("aHR0cHM6Ly93d3cuZ2RhY3Mub3JnL2dkYWNzYXBpL2FwaS9ldmVudHMvZ2V0ZXZlbnRsaXN0L01BUA==")
+    # Endpoint ufficiale GDACS SEARCH (GeoJSON)
+    url = decode_url("aHR0cHM6Ly93d3cuZ2RhY3Mub3JnL2dkYWNzYXBpL2FwaS9ldmVudHMvZ2V0ZXZlbnRsaXN0L1NFQVJDSA==")
     try:
-        res = requests.get(url, timeout=15).json()
+        res = requests.get(url, headers=HEADERS, timeout=15)
+        res.raise_for_status()
+        data = res.json()
         items = []
-        for feat in res.get("features", [])[:15]:
+        for feat in data.get("features", [])[:15]:
             props = feat.get("properties", {})
             geom = feat.get("geometry", {}).get("coordinates", [0, 0])
             items.append({
@@ -71,7 +82,9 @@ def fetch_gdacs():
 def main():
     db = load_db()
     processed = set(db["processed_ids"])
-    raw_items = fetch_reliefweb() + fetch_gdacs()
+    raw_items = fetch_reliefweb_rss() + fetch_gdacs()
+    print(f"Totale elementi grezzi scaricati: {len(raw_items)}")
+    
     new_items = [i for i in raw_items if i["source_id"] not in processed]
     
     if not new_items:
@@ -162,3 +175,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
