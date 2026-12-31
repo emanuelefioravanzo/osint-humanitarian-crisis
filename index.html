@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OSINT Monitor Crisi Globali</title>
+<title>Humanitarian OSINT | Live Crisis Map</title>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; background: #121212; color: #fff; overflow: hidden; }
@@ -38,16 +38,16 @@ body.sb-closed .leaflet-left { margin-left: 10px; }
 <body>
 <div id="header">
   <div style="display:flex; align-items:center; gap:10px;">
-    <button id="toggleSidebar">☰ Elenco</button>
-    <h1>🌍 OSINT Crisi Globali</h1>
+    <button id="toggleSidebar">☰ Feed</button>
+    <h1>🌍 Humanitarian OSINT</h1>
   </div>
   <div class="controls">
-    <select id="filterCountry"><option value="ALL">Tutti i Paesi</option></select>
+    <select id="filterCountry"><option value="ALL">All Countries</option></select>
     <select id="filterSeverity">
-      <option value="0">Tutte le Gravità</option>
-      <option value="5">🔴 Critica (5/5)</option>
-      <option value="4">🔴 Alta (4+/5)</option>
-      <option value="3">🟠 Media (3+/5)</option>
+      <option value="0">All Severities</option>
+      <option value="5">🔴 Critical (5/5)</option>
+      <option value="4">🔴 High (4+/5)</option>
+      <option value="3">🟠 Medium (3+/5)</option>
     </select>
     <span id="status" style="font-size: 0.82rem; color: #aaa;">...</span>
   </div>
@@ -80,24 +80,24 @@ function copyPostText(eventId, btnElement) {
   const countryTag = ev.country ? '#' + ev.country.replace(/[^a-zA-Z0-9]/g, '') : '';
   const alertEmoji = ev.severity >= 4 ? '🚨' : '⚠️';
 
-  const postText = `${alertEmoji} AGGIORNAMENTO CRISI UMANITARIA | ${ev.country.toUpperCase()}
+  const postText = `${alertEmoji} HUMANITARIAN CRISIS UPDATE | ${ev.country.toUpperCase()}
 
 📌 ${ev.title}
 
-📝 Cosa sta succedendo:
+📝 Situation Overview:
 ${last.text || ''}
 
-📊 Livello di gravità: ${ev.severity}/5
-📡 Fonte verificata: ${last.source || 'Agenzie Umanitarie'}
-🕒 Rilevamento: ${ev.last_updated || ''}
+📊 Severity Level: ${ev.severity}/5
+📡 Verified Source: ${last.source || 'Humanitarian Agencies'}
+🕒 Timestamp: ${ev.last_updated || ''}
 
-🌍 Esplora la mappa satellitare in tempo reale dal link in bio.
+🌍 Explore the live satellite crisis map via the link in bio.
 
-#OSINT #CrisiUmanitarie #Geopolitica #Emergenza #DirittiUmani ${countryTag}`;
+#OSINT #HumanitarianCrisis #Geopolitics #Emergency #HumanRights #OpenSourceIntelligence ${countryTag}`;
 
   navigator.clipboard.writeText(postText).then(() => {
     const oldText = btnElement.innerText;
-    btnElement.innerText = "✅ Copiato!";
+    btnElement.innerText = "✅ Copied!";
     btnElement.style.background = "#2e7d32";
     setTimeout(() => {
       btnElement.innerText = oldText;
@@ -134,7 +134,7 @@ function startApp() {
       });
       renderData();
     })
-    .catch(() => { document.getElementById('status').innerText = "Errore dati"; });
+    .catch(() => { document.getElementById('status').innerText = "Data error"; });
 }
 
 function renderData() {
@@ -142,10 +142,10 @@ function renderData() {
   const sVal = parseInt(document.getElementById('filterSeverity').value, 10);
   const filtered = allEvents.filter(e => (cVal === 'ALL' || e.country === cVal) && e.severity >= sVal);
 
-  document.getElementById('status').innerText = `Mostrate: ${filtered.length}/${allEvents.length}`;
+  document.getElementById('status').innerText = `Showing: ${filtered.length}/${allEvents.length}`;
   markersLayer.clearLayers();
   const sb = document.getElementById('sidebar');
-  sb.innerHTML = filtered.length ? '' : '<p style="color:#888;">Nessuna crisi trovata.</p>';
+  sb.innerHTML = filtered.length ? '' : '<p style="color:#888;">No active crises match the selected filters.</p>';
 
   filtered.forEach(ev => {
     if (!ev.lat || !ev.lon) return;
@@ -153,25 +153,25 @@ function renderData() {
     const last = ev.updates && ev.updates[0];
     const marker = L.circleMarker([ev.lat, ev.lon], { radius: 7 + ev.severity * 2, fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.9 }).addTo(markersLayer);
 
-    const upHtml = (ev.updates || []).map(u => `<div class="update-box"><div class="update-time">${u.time} - ${u.source}</div><div>${u.text}</div>${u.url ? `<a href="${u.url}" target="_blank" style="font-size:0.75rem;">Fonte ↗</a>` : ''}</div>`).join('');
+    const upHtml = (ev.updates || []).map(u => `<div class="update-box"><div class="update-time">${u.time} - ${u.source}</div><div>${u.text}</div>${u.url ? `<a href="${u.url}" target="_blank" style="font-size:0.75rem;">Source ↗</a>` : ''}</div>`).join('');
     marker.bindPopup(`
       <div style="max-height:260px;overflow-y:auto;min-width:240px;">
         <div class="popup-title">${ev.title}</div>
-        <div class="popup-meta">📍 ${ev.country} | Gravità: ${ev.severity}/5</div>
+        <div class="popup-meta">📍 ${ev.country} | Severity: ${ev.severity}/5</div>
         ${upHtml}
-        <button onclick="copyPostText('${ev.event_id}', this)" style="width:100%;margin-top:6px;background:#222;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:0.8rem;">📋 Copia testo per Instagram</button>
+        <button onclick="copyPostText('${ev.event_id}', this)" style="width:100%;margin-top:6px;background:#222;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:0.8rem;">📋 Copy for Instagram</button>
       </div>
     `);
 
     const card = document.createElement('div');
     card.className = 'crisis-card';
     card.innerHTML = `
-      <div class="card-header"><span class="card-country">📍 ${ev.country}</span><span class="badge" style="background:${color};">Gravità ${ev.severity}/5</span></div>
+      <div class="card-header"><span class="card-country">📍 ${ev.country}</span><span class="badge" style="background:${color};">Severity ${ev.severity}/5</span></div>
       <div class="card-title">${ev.title}</div>
       <div class="card-desc">${last ? last.text : ''}</div>
       <div class="card-footer">
         <span class="card-time">${ev.last_updated || ''}</span>
-        <button class="btn-copy" onclick="event.stopPropagation(); copyPostText('${ev.event_id}', this)">📋 Copia post</button>
+        <button class="btn-copy" onclick="event.stopPropagation(); copyPostText('${ev.event_id}', this)">📋 Copy post</button>
       </div>
     `;
     card.onclick = () => {
