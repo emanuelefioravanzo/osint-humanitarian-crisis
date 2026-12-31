@@ -37,10 +37,17 @@
 
         function initMap() {
             const map = L.map('map').setView([20, 10], 2);
-            const tileUrl = atob("aHR0cHM6Ly97c30uYmFzZW1hcHMuY2FydG9jZG4uY29tL2RhcmtfYWxsL3t6fS97eH0ve3l9e3J9LnBuZw==");
-            
-            L.tileLayer(tileUrl, {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
+
+            // 1. Vista Satellitare ad alta risoluzione (Esri World Imagery - Gratuito)
+            const satUrl = atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9Xb3JsZF9JbWFnZXJ5L01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9");
+            L.tileLayer(satUrl, {
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+                maxZoom: 18
+            }).addTo(map);
+
+            // 2. Nomi di paesi, città e confini sovrapposti (Esri Boundaries & Places - Gratuito)
+            const labelsUrl = atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9SZWZlcmVuY2UvV29ybGRfQm91bmRhcmllc19hbmRfUGxhY2VzL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9");
+            L.tileLayer(labelsUrl, {
                 maxZoom: 18
             }).addTo(map);
 
@@ -58,12 +65,12 @@
                         if (!ev.lat || !ev.lon) return;
                         const color = getColor(ev.severity);
                         const marker = L.circleMarker([ev.lat, ev.lon], {
-                            radius: 6 + (ev.severity * 2),
+                            radius: 7 + (ev.severity * 2),
                             fillColor: color,
                             color: "#fff",
-                            weight: 1,
+                            weight: 1.5,
                             opacity: 1,
-                            fillOpacity: 0.85
+                            fillOpacity: 0.9
                         }).addTo(map);
 
                         let updatesHtml = ev.updates.map(up => `
@@ -90,4 +97,5 @@
     </script>
 </body>
 </html>
+
 
