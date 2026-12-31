@@ -1,4 +1,126 @@
 {
-  "processed_ids": [],
-  "events": []
+  "processed_ids": [
+    "rw_wfp-ethiopia-country-brief-december-2026",
+    "gdacs_1001346_10",
+    "gdacs_1001338_46",
+    "rw_ukraine-needs-assessment-final-report-september-november-2026",
+    "rw_wfp-togo-country-brief-december-2026",
+    "rw_unicef-zambia-humanitarian-flash-update-no1-cholera-outbreak-24-december-2026",
+    "rw_statement-attributable-spokesperson-secretary-general-conclusion-unifils-mandate",
+    "rw_unhcr-iom-pakistan-flash-update-126-arrest-and-detentionflow-monitoring-15-september-2023-26-december-2026",
+    "gdacs_1001345_10",
+    "rw_ltc-palestine-telecoms-area-dashboard-december-2026-emergency-telecommunications-cluster-etc",
+    "gdacs_1583419_1753424",
+    "rw_opt-humanitarian-situation-report-31-december-2026",
+    "rw_haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-rapport-de-situation-ndeg-2-au-30-decembre-2026",
+    "rw_reported-impact-snapshot-gaza-strip-30-december-2026",
+    "gdacs_1023877_19",
+    "gdacs_1573141_1741837",
+    "gdacs_1018545_25",
+    "rw_poland-economic-inclusion-working-group-meeting-minutes-30-july-2026",
+    "rw_ltc-palestine-telecoms-area-situation-report-december-2026-emergency-telecommunications-cluster-etc",
+    "gdacs_1570339_1738684",
+    "rw_afghanistan-bi-weekly-market-report-issue-320-second-half-december-2026",
+    "rw_update-382-iaea-director-general-statement-situation-ukraine",
+    "rw_unhcr-ukraine-operational-update-11-december-2026",
+    "gdacs_1001335_38",
+    "rw_middle-east-respiratory-syndrome-mers-china",
+    "rw_ltc-palestine-telecoms-area-factsheet-december-2026-emergency-telecommunications-cluster-etc",
+    "gdacs_1584449_1754545",
+    "gdacs_1000152_1",
+    "rw_multi-sector-rapid-needs-assessment-msrna-drought-tharparkar-and-umer-kot-sindh",
+    "gdacs_1027450_18",
+    "rw_sudan-protection-cluster-flash-alert-gedaref",
+    "rw_wfp-senegal-country-brief-november-2026",
+    "gdacs_1001334_20",
+    "gdacs_1000151_1",
+    "gdacs_1027449_19"
+  ],
+  "events": [
+    {
+      "event_id": "evt_gaza_conflict_2026",
+      "title": "Reported Impact Snapshot and Humanitarian Situation in Gaza Strip",
+      "country": "Palestine",
+      "lat": 31.3547,
+      "lon": 34.3088,
+      "severity": 5,
+      "last_updated": "2026-12-31 16:19 UTC",
+      "updates": [
+        {
+          "time": "2026-12-31 16:19 UTC",
+          "text": "Intense hostilities and bombardments continue across the Gaza Strip, causing widespread civilian casualties, destruction of critical infrastructure, and severe humanitarian crisis conditions.",
+          "source": "ReliefWeb (UN OCHA)",
+          "url": "https://reliefweb.int/report/occupied-palestinian-territory/reported-impact-snapshot-gaza-strip-30-december-2026"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_zambia_cholera_2026",
+      "title": "Cholera Outbreak in Zambia",
+      "country": "Zambia",
+      "lat": -15.4167,
+      "lon": 28.2833,
+      "severity": 4,
+      "last_updated": "2026-12-31 16:19 UTC",
+      "updates": [
+        {
+          "time": "2026-12-31 16:19 UTC",
+          "text": "UNICEF issued a humanitarian flash update detailing the active cholera outbreak in Zambia, outlining urgent public health interventions and WASH needs to curb transmission.",
+          "source": "ReliefWeb (UN OCHA)",
+          "url": "https://reliefweb.int/report/zambia/unicef-zambia-humanitarian-flash-update-no1-cholera-outbreak-24-december-2026"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_pakistan_drought_sindh_2026",
+      "title": "Drought and Food Insecurity in Tharparkar and Umer Kot, Sindh, Pakistan",
+      "country": "Pakistan",
+      "lat": 24.8949,
+      "lon": 69.7824,
+      "severity": 3,
+      "last_updated": "2026-12-31 16:19 UTC",
+      "updates": [
+        {
+          "time": "2026-12-31 16:19 UTC",
+          "text": "A multi-sector rapid needs assessment highlights acute food insecurity and water scarcity driven by severe drought conditions in the Tharparkar and Umer Kot districts of Sindh province.",
+          "source": "ReliefWeb (UN OCHA)",
+          "url": "https://reliefweb.int/report/pakistan/multi-sector-rapid-needs-assessment-msrna-drought-tharparkar-and-umer-kot-sindh"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_haiti_carrefour_2026",
+      "title": "Violence and Displacement in Carrefour and Port-au-Prince, Haiti",
+      "country": "Haiti",
+      "lat": 18.5392,
+      "lon": -72.335,
+      "severity": 4,
+      "last_updated": "2026-12-31 16:19 UTC",
+      "updates": [
+        {
+          "time": "2026-12-31 16:19 UTC",
+          "text": "Ongoing gang violence in the communes of Carrefour and Port-au-Prince has caused acute civilian suffering and sudden mass displacement, prompting a multi-agency humanitarian response.",
+          "source": "ReliefWeb (UN OCHA)",
+          "url": "https://reliefweb.int/report/haiti/haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-rapport-de-situation-ndeg-2-au-30-decembre-2026"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_sudan_gedaref_2026",
+      "title": "Sudan Protection Cluster Flash Alert on Gedaref",
+      "country": "Sudan",
+      "lat": 14.0339,
+      "lon": 35.3839,
+      "severity": 4,
+      "last_updated": "2026-12-31 16:19 UTC",
+      "updates": [
+        {
+          "time": "2026-12-31 16:19 UTC",
+          "text": "The Sudan Protection Cluster issued a flash alert regarding severe protection risks and displacement pressures affecting civilians in Gedaref state due to ongoing conflict dynamics.",
+          "source": "ReliefWeb (UN OCHA)",
+          "url": "https://reliefweb.int/report/sudan/sudan-protection-cluster-flash-alert-gedaref"
+        }
+      ]
+    }
+  ]
 }
