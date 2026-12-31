@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OSINT Monitor Crisi Globali</title>
 
-<!-- Leaflet CSS (URL completo) -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Leaflet CSS da Cloudflare CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 
 <style>
 * { box-sizing: border-box; }
@@ -50,14 +50,14 @@ body.sb-closed .leaflet-left { margin-left: 10px; }
       <option value="4">🔴 Alta (4+/5)</option>
       <option value="3">🟠 Media (3+/5)</option>
     </select>
-    <span id="status" style="font-size: 0.82rem; color: #aaa;">...</span>
+    <span id="status" style="font-size: 0.82rem; color: #aaa;">Caricamento...</span>
   </div>
 </div>
 <div id="sidebar"></div>
 <div id="map"></div>
 
-<!-- Leaflet JS (URL completo) -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Leaflet JS da Cloudflare CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
 <script>
 let allEvents = [], map, markersLayer;
@@ -65,41 +65,57 @@ let allEvents = [], map, markersLayer;
 function getColor(s) { return s >= 4 ? '#ff3b30' : (s === 3 ? '#ff9500' : '#ffcc00'); }
 
 function startApp() {
-  map = L.map('map').setView([20, 10], 2);
-  markersLayer = L.layerGroup().addTo(map);
+  const statusEl = document.getElementById('status');
 
-  // URL completi per mappa satellitare ed etichette Esri
-  const sat = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-  const lbl = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
+  // Controllo immediato se Leaflet è stato caricato
+  if (typeof L === 'undefined') {
+    statusEl.innerText = "Errore: Leaflet non caricato";
+    statusEl.style.color = "#ff3b30";
+    return;
+  }
 
-  L.tileLayer(sat, { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
-  L.tileLayer(lbl, { maxZoom: 18 }).addTo(map);
+  try {
+    map = L.map('map').setView([20, 10], 2);
+    markersLayer = L.layerGroup().addTo(map);
 
-  document.getElementById('toggleSidebar').onclick = () => {
-    document.getElementById('sidebar').classList.toggle('hidden');
-    document.body.classList.toggle('sb-closed');
-  };
-  document.getElementById('filterCountry').onchange = renderData;
-  document.getElementById('filterSeverity').onchange = renderData;
+    const sat = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+    const lbl = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
 
-  fetch('./crisi.json?t=' + Date.now())
-    .then(r => {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
-    .then(d => {
-      allEvents = d.events || [];
-      const sel = document.getElementById('filterCountry');
-      [...new Set(allEvents.map(e => e.country).filter(Boolean))].sort().forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c; opt.innerText = c; sel.appendChild(opt);
+    L.tileLayer(sat, { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
+    L.tileLayer(lbl, { maxZoom: 18 }).addTo(map);
+
+    // Forza il ricalcolo delle dimensioni della mappa
+    setTimeout(() => map.invalidateSize(), 200);
+
+    document.getElementById('toggleSidebar').onclick = () => {
+      document.getElementById('sidebar').classList.toggle('hidden');
+      document.body.classList.toggle('sb-closed');
+    };
+    document.getElementById('filterCountry').onchange = renderData;
+    document.getElementById('filterSeverity').onchange = renderData;
+
+    fetch('./crisi.json?t=' + Date.now())
+      .then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(d => {
+        allEvents = d.events || [];
+        const sel = document.getElementById('filterCountry');
+        [...new Set(allEvents.map(e => e.country).filter(Boolean))].sort().forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c; opt.innerText = c; sel.appendChild(opt);
+        });
+        renderData();
+      })
+      .catch(err => {
+        console.error("Dettaglio errore:", err);
+        statusEl.innerText = "Errore dati (" + err.message + ")";
       });
-      renderData();
-    })
-    .catch(err => {
-      console.error("Dettaglio errore:", err);
-      document.getElementById('status').innerText = "Errore dati (" + err.message + ")";
-    });
+  } catch (e) {
+    statusEl.innerText = "Errore JS: " + e.message;
+    statusEl.style.color = "#ff3b30";
+  }
 }
 
 function renderData() {
