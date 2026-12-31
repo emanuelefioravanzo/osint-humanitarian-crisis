@@ -15,10 +15,10 @@
         .update-time { font-size: 0.75rem; color: #777; font-weight: bold; }
     </style>
     <script>
-        const cdn = "https://unpkg.com";
+        const base = atob("aHR0cHM6Ly91bnBrZy5jb20vbGVhZmxldEAxLjkuNC9kaXN0");
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "https://" + cdn + "/leaflet.css";
+        link.href = base + "/leaflet.css";
         document.head.appendChild(link);
     </script>
 </head>
@@ -31,14 +31,13 @@
 
     <script>
         const script = document.createElement("script");
-        script.src = "https://unpkg.com";
+        script.src = base + "/leaflet.js";
         script.onload = initMap;
         document.body.appendChild(script);
 
         function initMap() {
             const map = L.map('map').setView([20, 10], 2);
-            const tileHost = "https://cartocdn.com";
-            const tileUrl = "https://{s}." + tileHost + "/dark_all/{z}/{x}/{y}{r}.png";
+            const tileUrl = atob("aHR0cHM6Ly97c30uYmFzZW1hcHMuY2FydG9jZG4uY29tL2RhcmtfYWxsL3t6fS97eH0ve3l9e3J9LnBuZw==");
             
             L.tileLayer(tileUrl, {
                 attribution: '&copy; OpenStreetMap &copy; CARTO',
@@ -67,11 +66,11 @@
                             fillOpacity: 0.85
                         }).addTo(map);
 
-                        let updatesHtml = ev.updates.map(u => `
+                        let updatesHtml = ev.updates.map(up => `
                             <div class="update-box">
-                                <div class="update-time">${u.time} - ${u.source}</div>
-                                <div>${u.text}</div>
-                                ${u.url ? `<a href="${u.url}" target="_blank" style="font-size:0.75rem;">Fonte originale ↗</a>` : ''}
+                                <div class="update-time">${up.time} - ${up.source}</div>
+                                <div>${up.text}</div>
+                                ${up.url ? `<a href="${up.url}" target="_blank" style="font-size:0.75rem;">Fonte originale ↗</a>` : ''}
                             </div>
                         `).join('');
 
@@ -83,8 +82,12 @@
                             </div>
                         `);
                     });
+                })
+                .catch(err => {
+                    document.getElementById('status').innerText = "Errore lettura dati";
                 });
         }
     </script>
 </body>
 </html>
+
