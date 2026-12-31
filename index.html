@@ -12,10 +12,10 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #121212; color
 .controls { display: flex; gap: 8px; align-items: center; }
 select, button { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
 select:hover, button:hover { background: #333; border-color: #666; }
-#main { display: flex; height: calc(100vh - 56px); width: 100%; position: relative; }
-#sidebar { width: 340px; background: #181818; border-right: 1px solid #333; overflow-y: auto; padding: 12px; transition: margin-left 0.3s; z-index: 1000; }
+#main { display: flex; height: calc(100vh - 56px); width: 100vw; position: relative; }
+#sidebar { width: 340px; min-width: 340px; height: 100%; background: #181818; border-right: 1px solid #333; overflow-y: auto; padding: 12px; transition: margin-left 0.3s; z-index: 1000; }
 #sidebar.hidden { margin-left: -340px; }
-#map { flex: 1; height: 100%; }
+#map { flex: 1; min-width: 0; height: calc(100vh - 56px); background: #0b0f19; }
 .crisis-card { background: #222; border: 1px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
 .crisis-card:hover { border-color: #666; background: #282828; }
 .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -29,7 +29,7 @@ select:hover, button:hover { background: #333; border-color: #666; }
 .update-box { border-left: 3px solid #d9534f; padding-left: 8px; margin-bottom: 8px; font-size: 0.85rem; color: #222; }
 .update-time { font-size: 0.75rem; color: #777; font-weight: bold; }
 @media (max-width: 768px) {
-  #sidebar { position: absolute; height: 100%; width: 290px; }
+  #sidebar { position: absolute; height: 100%; width: 290px; min-width: 290px; }
   #sidebar.hidden { margin-left: -290px; }
 }
 </style>
@@ -77,6 +77,8 @@ function initMap() {
   markersLayer = L.layerGroup().addTo(map);
   L.tileLayer(atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9Xb3JsZF9JbWFnZXJ5L01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9"), { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
   L.tileLayer(atob("aHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9SZWZlcmVuY2UvV29ybGRfQm91bmRhcmllc19hbmRfUGxhY2VzL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9"), { maxZoom: 18 }).addTo(map);
+
+  setTimeout(() => map.invalidateSize(), 200);
 
   document.getElementById('toggleSidebar').onclick = () => {
     document.getElementById('sidebar').classList.toggle('hidden');
@@ -132,5 +134,4 @@ function renderData() {
 </script>
 </body>
 </html>
-
 
