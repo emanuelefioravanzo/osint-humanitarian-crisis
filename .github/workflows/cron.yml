@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
 
       - name: Installa librerie
-        run: pip install requests google-generativeai
+        run: pip install requests google-genai
 
       - name: Esegui script di aggiornamento
         env:
@@ -31,3 +31,4 @@ jobs:
           git config --local user.name "GitHub Action"
           git add crisi.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento automatico crisi" && git push)
+
