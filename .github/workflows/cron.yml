@@ -1,0 +1,33 @@
+name: Aggiornamento Orario Crisi
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica codice repository
+        uses: actions/checkout@v4
+
+      - name: Imposta Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa librerie
+        run: pip install requests google-generativeai
+
+      - name: Esegui script di aggiornamento
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python aggiorna.py
+
+      - name: Salva nuovi dati su GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add crisi.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento automatico crisi" && git push)
