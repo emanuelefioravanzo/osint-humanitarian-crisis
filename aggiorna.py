@@ -1,6 +1,5 @@
 import os
 import re
-import sys
 import json
 import math
 import time
@@ -18,8 +17,8 @@ from google.genai import types
 # --- CONFIGURAZIONE ---
 DB_FILE = "crisi.db"
 JSON_FILE = "crisi.json"
-MODEL_LLM = "gemini-2.5-flash"
-MODEL_EMBED = "gemini-embedding-001"
+MODEL_LLM = "gemini-3.5-flash-lite"
+MODEL_EMBED = "gemini-embedding-2"
 MAX_ITEMS_PER_RUN = 40  # Evita timeout su GitHub Actions al primo avvio
 ARCHIVE_DAYS = 45       # Giorni senza aggiornamenti prima di archiviare una crisi
 
