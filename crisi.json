@@ -1,7 +1,223 @@
 {
-  "last_updated": "2027-01-01 19:31 UTC",
-  "total_active": 17,
+  "last_updated": "2027-01-01 20:08 UTC",
+  "total_active": 24,
   "events": [
+    {
+      "event_id": "evt_644481ef",
+      "title": "Tropical Cyclone MURASU-26 in India",
+      "country": "India",
+      "country_iso": "IND",
+      "category": "disaster",
+      "location": "India",
+      "lat": 15.8,
+      "lon": 80.2,
+      "severity": 4,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued a Red Alert for Tropical Cyclone ARNAB-26 affecting India, indicating potential severe humanitarian impact and structural damage.",
+          "source": "GDACS (Red Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001345&episodeid=10&eventtype=TC"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued a Red Alert for Tropical Cyclone MURASU-26 affecting India, indicating potential severe humanitarian impact and structural damage.",
+          "source": "GDACS (Red Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001346&episodeid=10&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_4317348b",
+      "title": "Tropical Cyclone CHAMPI-26 in the Western Pacific",
+      "country": "Philippines",
+      "country_iso": "PHL",
+      "category": "disaster",
+      "location": "Western Pacific Region",
+      "lat": 31.2,
+      "lon": 127.4,
+      "severity": 4,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued a Red Alert for Tropical Cyclone CHAMPI-26 affecting the Philippines, Guam, Northern Mariana Islands, Japan, China, and South Korea, indicating potential severe humanitarian impact and structural damage.",
+          "source": "GDACS (Red Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001338&episodeid=46&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_3a286001",
+      "title": "Earthquake and Humanitarian Impact in China",
+      "country": "China",
+      "country_iso": "CHN",
+      "category": "disaster",
+      "location": "China",
+      "lat": 29.0843,
+      "lon": 105.6369,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has maintained an orange alert for an earthquake in China, indicating ongoing potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1573141&episodeid=1741837&eventtype=EQ"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an orange alert for an earthquake in China, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_ce8b35a1",
+      "title": "Drought and Climate Crisis in Pacific Island Countries",
+      "country": "Fiji",
+      "country_iso": "FJI",
+      "category": "disaster",
+      "location": "Pacific Island Countries",
+      "lat": -18.1239696,
+      "lon": 179.0122737,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an Orange Alert for severe drought conditions impacting multiple countries across Southeast Asia and the Pacific, threatening regional agriculture and water security.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+        },
+        {
+          "time": "2027-01-01 19:30 UTC",
+          "text": "El Nino conditions have driven severe dry spells and drought risks across 15 Pacific Island nations, prompting response monitoring and public advisories in September 2026.",
+          "source": "ReliefWeb Disasters",
+          "url": "https://reliefweb.int/disaster/dr-2026-000211-fji"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_516d2c73",
+      "title": "Tropical Cyclone SIMON-26 in Mexico",
+      "country": "Mexico",
+      "country_iso": "MEX",
+      "category": "disaster",
+      "location": "Mexico",
+      "lat": 21.5,
+      "lon": -110.3,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an Orange Alert for Tropical Cyclone SIMON-26 affecting Mexico, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001335&episodeid=38&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_e087976d",
+      "title": "Earthquake and Humanitarian Impact in Panama",
+      "country": "Panama",
+      "country_iso": "PAN",
+      "category": "disaster",
+      "location": "Los Santos, Veraguas, Coclé, and Herrera provinces",
+      "lat": 8.559559,
+      "lon": -81.1308434,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "Drought in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad  and  Tobago, Venezuela - Drought in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad  and  Tobago, Venezuela",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "An orange alert drought has been issued affecting Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, and El Salvador, exacerbating regional food security and agricultural strains.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=19&eventtype=DR"
+        },
+        {
+          "time": "2027-01-01 19:30 UTC",
+          "text": "A magnitude 7.2 earthquake struck 39 km north-west of Tonosí in Panama on October 9, 2026, causing widespread property damage to homes and schools, and leaving dozens injured across multiple provinces.",
+          "source": "ReliefWeb Disasters",
+          "url": "https://reliefweb.int/disaster/eq-2026-000188-pan"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_be76322e",
+      "title": "Volcanic Eruption of Mount Kanlaon in the Philippines",
+      "country": "Philippines",
+      "country_iso": "PHL",
+      "category": "disaster",
+      "location": "Kanlaon",
+      "lat": 10.412,
+      "lon": 123.132,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an Orange Alert for volcanic activity in the Philippines, indicating potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1000151&episodeid=1&eventtype=VO"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an Orange Alert for the eruption of Mount Kanlaon in the Philippines, indicating potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1000152&episodeid=1&eventtype=VO"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_70244346",
+      "title": "Earthquake and Humanitarian Impact in Turkey",
+      "country": "Turkey",
+      "country_iso": "TUR",
+      "category": "disaster",
+      "location": "Turkey",
+      "lat": 38.91,
+      "lon": 43.7259,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an orange alert for an earthquake in Turkey, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1583419&episodeid=1753424&eventtype=EQ"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_6d450f99",
+      "title": "Tropical Cyclone ISAIAS-26 in the United States",
+      "country": "United States",
+      "country_iso": "USA",
+      "category": "disaster",
+      "location": "United States",
+      "lat": 37.5,
+      "lon": -84.0,
+      "severity": 3,
+      "last_updated": "2027-01-01 20:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an Orange Alert for Tropical Cyclone ISAIAS-26 affecting the United States, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001334&episodeid=20&eventtype=TC"
+        }
+      ]
+    },
     {
       "event_id": "evt_87efdbe2",
       "title": "Conflict and Humanitarian Impact Snapshot in Gaza Strip",
@@ -205,26 +421,6 @@
       ]
     },
     {
-      "event_id": "evt_ce8b35a1",
-      "title": "Drought and Climate Crisis in Pacific Island Countries",
-      "country": "Fiji",
-      "country_iso": "FJI",
-      "category": "disaster",
-      "location": "Pacific Island Countries",
-      "lat": -18.1239696,
-      "lon": 179.0122737,
-      "severity": 3,
-      "last_updated": "2027-01-01 19:30 UTC",
-      "updates": [
-        {
-          "time": "2027-01-01 19:30 UTC",
-          "text": "El Nino conditions have driven severe dry spells and drought risks across 15 Pacific Island nations, prompting response monitoring and public advisories in September 2026.",
-          "source": "ReliefWeb Disasters",
-          "url": "https://reliefweb.int/disaster/dr-2026-000211-fji"
-        }
-      ]
-    },
-    {
       "event_id": "evt_b2a2a3e3",
       "title": "Floods and Humanitarian Impact in Southern Haiti",
       "country": "Haiti",
@@ -281,26 +477,6 @@
           "text": "Between 21 and 23 December 2026, IOM conducted community consultations in Balama District, Cabo Delgado Province, to assess recent household displacements, document profiles, and identify ongoing humanitarian needs.",
           "source": "ReliefWeb (UN OCHA)",
           "url": "https://reliefweb.int/report/mozambique/balama-cccm-community-consultation-report"
-        }
-      ]
-    },
-    {
-      "event_id": "evt_e087976d",
-      "title": "Earthquake and Humanitarian Impact in Panama",
-      "country": "Panama",
-      "country_iso": "PAN",
-      "category": "disaster",
-      "location": "Los Santos, Veraguas, Coclé, and Herrera provinces",
-      "lat": 8.559559,
-      "lon": -81.1308434,
-      "severity": 3,
-      "last_updated": "2027-01-01 19:30 UTC",
-      "updates": [
-        {
-          "time": "2027-01-01 19:30 UTC",
-          "text": "A magnitude 7.2 earthquake struck 39 km north-west of Tonosí in Panama on October 9, 2026, causing widespread property damage to homes and schools, and leaving dozens injured across multiple provinces.",
-          "source": "ReliefWeb Disasters",
-          "url": "https://reliefweb.int/disaster/eq-2026-000188-pan"
         }
       ]
     },
