@@ -1,34 +1,55 @@
-name: Aggiornamento Orario Crisi
+name: Aggiorna Monitor OSINT Crisi Umanitarie
 
 on:
   schedule:
-    - cron: '17 * * * *'
-  workflow_dispatch:
+    # Ogni 30 minuti
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Permette l'avvio manuale dalla tab Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osint-monitor-update
+  cancel-in-progress: false
 
 jobs:
-  update-data:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - name: Scarica codice repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Imposta Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
-      - name: Installa librerie
-        run: pip install requests google-genai
+      - name: Installa dipendenze
+        run: |
+          pip install requests google-genai pydantic
 
-      - name: Esegui script di aggiornamento
+      - name: Esegui aggiornamento OSINT
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python aggiorna.py
-
-      - name: Salva nuovi dati su GitHub
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add crisi.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento automatico crisi" && git push)
+          python aggiorna.py
+          # Ogni domenica tra le 03:00 e le 03:29 UTC esegue pulizia e merge duplicati
+          if [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" = "03" ] && [ "$(date -u +%M)" -lt "30" ]; then
+            python aggiorna.py --cleanup
+          fi
 
+      - name: Commit e push solo se ci sono nuovi dati
+        run: |
+          git config --local user.name "OSINT Bot"
+          git config --local user.email "bot@users.noreply.github.com"
+          git add crisi.json crisi.db
+          if ! git diff --staged --quiet; then
+            git commit -m "Aggiornamento OSINT $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          else
+            echo "Nessuna novità rilevata, nessun commit necessario."
+          fi
