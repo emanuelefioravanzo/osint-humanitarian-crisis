@@ -1,7 +1,125 @@
 {
-  "last_updated": "2027-01-01 20:08 UTC",
-  "total_active": 24,
+  "last_updated": "2027-01-01 21:07 UTC",
+  "total_active": 31,
   "events": [
+    {
+      "event_id": "evt_65331a53",
+      "title": "Drought and Humanitarian Impact in East Africa",
+      "country": "Kenya",
+      "country_iso": "KEN",
+      "category": "famine",
+      "location": "Burundi, Democratic Republic of Congo, Kenya, Rwanda, Tanzania, Uganda",
+      "lat": -1.214,
+      "lon": 32.075,
+      "severity": 4,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an orange alert for severe drought conditions spanning across Burundi, Democratic Republic of Congo, Kenya, Rwanda, Tanzania, and Uganda, threatening regional food security and vulnerable populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1027465&episodeid=9&eventtype=DR"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_043577b2",
+      "title": "Tropical Cyclone POLO-26 in Mexico",
+      "country": "Mexico",
+      "country_iso": "MEX",
+      "category": "disaster",
+      "location": "Mexico",
+      "lat": 30.5,
+      "lon": -108.0,
+      "severity": 4,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued a Red Alert for Tropical Cyclone POLO-26 affecting Mexico, indicating potential severe humanitarian impact and structural damage.",
+          "source": "GDACS (Red Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001325&episodeid=38&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_43797089",
+      "title": "Flood in Nepal",
+      "country": "Nepal",
+      "country_iso": "NPL",
+      "category": "disaster",
+      "location": "Nepal",
+      "lat": 27.2953,
+      "lon": 85.3649,
+      "severity": 4,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued a Red Alert for a severe flood event in Nepal, indicating potential high humanitarian impact and risks to local populations.",
+          "source": "GDACS (Red Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104124&episodeid=1&eventtype=FL"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_3a286001",
+      "title": "Earthquake and Humanitarian Impact in China",
+      "country": "China",
+      "country_iso": "CHN",
+      "category": "disaster",
+      "location": "China",
+      "lat": 29.0843,
+      "lon": 105.6369,
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an orange alert for an earthquake event in China, indicating potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1562260&episodeid=1729706&eventtype=EQ"
+        },
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has maintained an orange alert for a flood event in China, indicating ongoing potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104081&episodeid=20&eventtype=FL"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has maintained an orange alert for an earthquake in China, indicating ongoing potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1573141&episodeid=1741837&eventtype=EQ"
+        },
+        {
+          "time": "2027-01-01 20:07 UTC",
+          "text": "GDACS has issued an orange alert for an earthquake in China, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_e6ee3591",
+      "title": "Volcanic Eruption of Krakatau in Indonesia",
+      "country": "Indonesia",
+      "country_iso": "IDN",
+      "category": "disaster",
+      "location": "Krakatau",
+      "lat": -6.1009,
+      "lon": 105.4233,
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an Orange Alert for the volcanic eruption of Krakatau in Indonesia, indicating potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1000148&episodeid=2&eventtype=VO"
+        }
+      ]
+    },
     {
       "event_id": "evt_644481ef",
       "title": "Tropical Cyclone MURASU-26 in India",
@@ -11,9 +129,15 @@
       "location": "India",
       "lat": 15.8,
       "lon": 80.2,
-      "severity": 4,
-      "last_updated": "2027-01-01 20:07 UTC",
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
       "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an Orange Alert for Tropical Cyclone ONE-26 affecting India, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001326&episodeid=6&eventtype=TC"
+        },
         {
           "time": "2027-01-01 20:07 UTC",
           "text": "GDACS has issued a Red Alert for Tropical Cyclone ARNAB-26 affecting India, indicating potential severe humanitarian impact and structural damage.",
@@ -25,6 +149,66 @@
           "text": "GDACS has issued a Red Alert for Tropical Cyclone MURASU-26 affecting India, indicating potential severe humanitarian impact and structural damage.",
           "source": "GDACS (Red Alert)",
           "url": "https://www.gdacs.org/report.aspx?eventid=1001346&episodeid=10&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_f09eccd5",
+      "title": "Flood in India",
+      "country": "India",
+      "country_iso": "IND",
+      "category": "disaster",
+      "location": "India",
+      "lat": 11.3324,
+      "lon": 78.6099,
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an Orange Alert for a flood event in India, indicating potential humanitarian impact and risks to local populations.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104121&episodeid=22&eventtype=FL"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_eaa3c57e",
+      "title": "Tropical Cyclone SAUDEL-26 in Japan, China, and Northern Mariana Islands",
+      "country": "Japan",
+      "country_iso": "JPN",
+      "category": "disaster",
+      "location": "Japan, China, Northern Mariana Islands",
+      "lat": 23.8,
+      "lon": 117.4,
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an Orange Alert for Tropical Cyclone SAUDEL-26 affecting Japan, China, and the Northern Mariana Islands, indicating potential humanitarian impact and structural damage.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1001305&episodeid=47&eventtype=TC"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_7d6f59ba",
+      "title": "Earthquake and Humanitarian Impact in Vanuatu",
+      "country": "Vanuatu",
+      "country_iso": "VUT",
+      "category": "disaster",
+      "location": "Vanuatu",
+      "lat": -15.5411,
+      "lon": 168.1889,
+      "severity": 3,
+      "last_updated": "2027-01-01 21:07 UTC",
+      "updates": [
+        {
+          "time": "2027-01-01 21:07 UTC",
+          "text": "GDACS has issued an orange alert for an earthquake in Vanuatu, indicating potential humanitarian impact and structural damage to the local population.",
+          "source": "GDACS (Orange Alert)",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1570077&episodeid=1738390&eventtype=EQ"
         }
       ]
     },
@@ -45,32 +229,6 @@
           "text": "GDACS has issued a Red Alert for Tropical Cyclone CHAMPI-26 affecting the Philippines, Guam, Northern Mariana Islands, Japan, China, and South Korea, indicating potential severe humanitarian impact and structural damage.",
           "source": "GDACS (Red Alert)",
           "url": "https://www.gdacs.org/report.aspx?eventid=1001338&episodeid=46&eventtype=TC"
-        }
-      ]
-    },
-    {
-      "event_id": "evt_3a286001",
-      "title": "Earthquake and Humanitarian Impact in China",
-      "country": "China",
-      "country_iso": "CHN",
-      "category": "disaster",
-      "location": "China",
-      "lat": 29.0843,
-      "lon": 105.6369,
-      "severity": 3,
-      "last_updated": "2027-01-01 20:07 UTC",
-      "updates": [
-        {
-          "time": "2027-01-01 20:07 UTC",
-          "text": "GDACS has maintained an orange alert for an earthquake in China, indicating ongoing potential humanitarian impact and structural damage.",
-          "source": "GDACS (Orange Alert)",
-          "url": "https://www.gdacs.org/report.aspx?eventid=1573141&episodeid=1741837&eventtype=EQ"
-        },
-        {
-          "time": "2027-01-01 20:07 UTC",
-          "text": "GDACS has issued an orange alert for an earthquake in China, indicating potential humanitarian impact and structural damage.",
-          "source": "GDACS (Orange Alert)",
-          "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
         }
       ]
     },
