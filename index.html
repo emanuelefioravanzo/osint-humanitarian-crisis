@@ -12,10 +12,10 @@
 
   <style>
     :root {
-      --bg: #0b0f14;
-      --panel: #121821;
-      --panel-hover: #1a2230;
-      --border: #232d3d;
+      --bg: #070b10;
+      --panel: #0f151e;
+      --panel-hover: #17202e;
+      --border: #1f2b3c;
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #3b82f6;
@@ -40,7 +40,7 @@
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -70,8 +70,17 @@
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    .brand h1 { font-size: 1.05rem; letter-spacing: 0.4px; }
-    .meta { font-size: 0.8rem; color: var(--muted); }
+    .brand h1 {
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
     .controls {
       display: flex;
@@ -80,13 +89,23 @@
       align-items: center;
     }
 
+    .utc-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #60a5fa;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
     input, select {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
@@ -101,7 +120,22 @@
 
     #map {
       flex: 1;
-      background: #0d1117;
+      background: #0a0e14;
+    }
+
+    .coords-box {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 800;
+      background: rgba(15, 21, 30, 0.88);
+      border: 1px solid var(--border);
+      color: #93c5fd;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      pointer-events: none;
     }
 
     aside {
@@ -117,7 +151,7 @@
     .sidebar-header {
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -154,14 +188,14 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .badge {
       padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       text-transform: uppercase;
       background: #1f2937;
@@ -209,7 +243,7 @@
     .back-btn:hover { background: var(--panel-hover); }
 
     .detail-title { font-size: 1.05rem; margin-bottom: 6px; line-height: 1.35; }
-    .detail-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+    .detail-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
 
     .timeline {
       border-left: 2px solid var(--border);
@@ -263,6 +297,7 @@
       .layout { flex-direction: column; }
       #map { height: 48vh; }
       aside { width: 100%; height: 52vh; border-left: none; border-top: 1px solid var(--border); }
+      .coords-box { bottom: auto; top: 10px; left: 52px; }
     }
   </style>
 </head>
@@ -277,6 +312,7 @@
     </div>
 
     <div class="controls">
+      <div class="utc-clock" id="utcClock">UTC --:--:--</div>
       <input type="text" id="searchInput" placeholder="Cerca Paese o crisi..." />
       <select id="categoryFilter">
         <option value="all">Tutte le categorie</option>
@@ -297,6 +333,7 @@
 
   <div class="layout">
     <div id="map"></div>
+    <div class="coords-box" id="coordsBox">LAT 0.0000 | LON 0.0000</div>
 
     <aside>
       <div class="sidebar-header">
@@ -324,20 +361,21 @@
 
     const map = L.map("map", { worldCopyJump: true }).setView([18, 18], 2);
 
-    // --- 4 LIVELLI MAPPA GRATUITI (ZERO API KEY) ---
-    const darkTactical = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      { attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19 }
-    );
+    // --- 4 LIVELLI MAPPA GRATUITI AD ALTA DEFINIZIONE (ZERO API KEY) ---
+    const darkTactical = L.layerGroup([
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri", maxZoom: 16 }
+      ),
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri", maxZoom: 16 }
+      )
+    ]);
 
     const satellite = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { attribution: "Tiles &copy; Esri", maxZoom: 19 }
-    );
-
-    const labelsOverlay = L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "&copy; Esri", maxZoom: 19 }
     );
 
     const satelliteHybrid = L.layerGroup([
@@ -345,7 +383,10 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         { attribution: "Tiles &copy; Esri", maxZoom: 19 }
       ),
-      labelsOverlay
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+      )
     ]);
 
     const topo = L.tileLayer(
@@ -353,7 +394,7 @@
       { attribution: "&copy; OpenTopoMap", maxZoom: 17 }
     );
 
-    // --- LAYER LINEA GIORNO/NOTTE IN TEMPO REALE ---
+    // --- LINEA GIORNO/NOTTE IN TEMPO REALE ---
     const dayNightLayer = L.terminator({
       fillColor: "#000814",
       fillOpacity: 0.35,
@@ -362,18 +403,17 @@
       opacity: 0.5
     });
 
-    // Aggiorna la posizione della linea giorno/notte ogni 60 secondi
     setInterval(() => {
       dayNightLayer.setTime();
     }, 60 * 1000);
 
-    // Attiva Tattica Scura + Linea Giorno/Notte di default
+    // Attiva Tattica Scura (Esri) + Linea Giorno/Notte di default
     darkTactical.addTo(map);
     dayNightLayer.addTo(map);
 
     L.control.layers(
       {
-        "Tattica Scura": darkTactical,
+        "Tattica Scura (OSINT)": darkTactical,
         "Satellite Ibrida (HD)": satelliteHybrid,
         "Solo Satellite (HD)": satellite,
         "Topografica / Terreno": topo
@@ -383,6 +423,21 @@
       },
       { position: "topright" }
     ).addTo(map);
+
+    // Coordinate live al movimento del mouse
+    map.on("mousemove", (e) => {
+      document.getElementById("coordsBox").textContent =
+        `LAT ${e.latlng.lat.toFixed(4)} | LON ${e.latlng.lng.toFixed(4)}`;
+    });
+
+    // Orologio UTC live
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("utcClock").textContent =
+        "UTC " + now.toISOString().substring(11, 19);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
     const markersGroup = L.markerClusterGroup({ maxClusterRadius: 45 });
     map.addLayer(markersGroup);
@@ -397,7 +452,7 @@
         className: "custom-marker",
         html: `<div style="
           width:${size}px;height:${size}px;border-radius:50%;
-          background:${color};border:2px solid #0b0f14;
+          background:${color};border:2px solid #070b10;
           box-shadow:0 0 10px ${color};
         "></div>`,
         iconSize: [size, size],
@@ -450,7 +505,7 @@
       };
 
       if (ev.lat && ev.lon) {
-        map.flyTo([ev.lat, ev.lon], 6, { duration: 0.8 });
+        map.flyTo([ev.lat, ev.lon], 7, { duration: 0.8 });
       }
     }
 
