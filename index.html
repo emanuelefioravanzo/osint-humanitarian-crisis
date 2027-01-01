@@ -247,10 +247,16 @@
     }
     .update-source a:hover { text-decoration: underline; }
 
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
+    /* Tema scuro per controlli Leaflet */
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip,
+    .leaflet-control-layers {
+      background: var(--panel) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    .leaflet-control-layers-separator {
+      border-top-color: var(--border) !important;
     }
 
     @media (max-width: 850px) {
@@ -302,9 +308,10 @@
     </aside>
   </div>
 
-  <!-- Leaflet & MarkerCluster JS -->
+  <!-- Leaflet, MarkerCluster & Day/Night Terminator JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/@joergdietrich/leaflet.terminator@1.0.0/L.Terminator.js"></script>
 
   <script>
     const SEV_COLORS = {
@@ -317,10 +324,65 @@
 
     const map = L.map("map", { worldCopyJump: true }).setView([18, 18], 2);
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
-      maxZoom: 18
-    }).addTo(map);
+    // --- 4 LIVELLI MAPPA GRATUITI (ZERO API KEY) ---
+    const darkTactical = L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      { attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19 }
+    );
+
+    const satellite = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+    );
+
+    const labelsOverlay = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "&copy; Esri", maxZoom: 19 }
+    );
+
+    const satelliteHybrid = L.layerGroup([
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+      ),
+      labelsOverlay
+    ]);
+
+    const topo = L.tileLayer(
+      "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+      { attribution: "&copy; OpenTopoMap", maxZoom: 17 }
+    );
+
+    // --- LAYER LINEA GIORNO/NOTTE IN TEMPO REALE ---
+    const dayNightLayer = L.terminator({
+      fillColor: "#000814",
+      fillOpacity: 0.35,
+      color: "#3b82f6",
+      weight: 1,
+      opacity: 0.5
+    });
+
+    // Aggiorna la posizione della linea giorno/notte ogni 60 secondi
+    setInterval(() => {
+      dayNightLayer.setTime();
+    }, 60 * 1000);
+
+    // Attiva Tattica Scura + Linea Giorno/Notte di default
+    darkTactical.addTo(map);
+    dayNightLayer.addTo(map);
+
+    L.control.layers(
+      {
+        "Tattica Scura": darkTactical,
+        "Satellite Ibrida (HD)": satelliteHybrid,
+        "Solo Satellite (HD)": satellite,
+        "Topografica / Terreno": topo
+      },
+      {
+        "Linea Giorno/Notte (Live)": dayNightLayer
+      },
+      { position: "topright" }
+    ).addTo(map);
 
     const markersGroup = L.markerClusterGroup({ maxClusterRadius: 45 });
     map.addLayer(markersGroup);
@@ -422,7 +484,6 @@
       filtered.forEach(ev => {
         const lastText = ev.updates && ev.updates[0] ? ev.updates[0].text : "";
 
-        // Marker su mappa
         if (ev.lat && ev.lon && (ev.lat !== 0 || ev.lon !== 0)) {
           const m = L.marker([ev.lat, ev.lon], { icon: createMarkerIcon(ev.severity) });
           m.bindPopup(`
@@ -435,7 +496,6 @@
           markersById[ev.event_id] = m;
         }
 
-        // Card nella sidebar
         const card = document.createElement("div");
         card.className = `card sev-${ev.severity || 3}`;
         card.innerHTML = `
@@ -453,7 +513,6 @@
 
     async function loadData() {
       try {
-        // Cache-buster per leggere sempre l'ultimo crisi.json su GitHub Pages
         const res = await fetch(`crisi.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("crisi.json non trovato");
         const data = await res.json();
@@ -474,7 +533,6 @@
     document.getElementById("severityFilter").addEventListener("change", render);
 
     loadData();
-    // Ricarica automaticamente i dati ogni 5 minuti se la pagina resta aperta
     setInterval(loadData, 5 * 60 * 1000);
   </script>
 </body>
